@@ -531,13 +531,16 @@ wpstaging add https://mysite.local --from=backup.wpstg
 wpstaging add https://mysite.local --from=https://example.com/backup.wpstg
 ```
 
-**Restore a production backup in safe mode:**
+**New sites start in the sandbox:**
 
-In safe mode the site cannot reach the internet or your other local sites, and all mail goes to Mailpit. It is on before the restored site runs for the first time, so a copy of a live site cannot email real customers or call live services.
+A new site starts in the sandbox, also one restored with `--from`. In the sandbox the site cannot reach the internet or your other local sites, and all mail goes to Mailpit. It is on before the site runs for the first time, so a copy of a live site cannot email real customers or call live services.
 
 ```bash
-wpstaging add https://mysite.local --from=backup.wpstg --safe-mode
-wpstaging reconfigure mysite.local --safe-mode=false   # Turn safe mode off
+wpstaging add https://mysite.local                                      # Starts in the sandbox
+wpstaging add https://mysite.local --from=backup.wpstg                  # Starts in the sandbox
+wpstaging add https://mysite.local --sandbox=false                      # Keeps the internet on
+wpstaging reconfigure mysite.local --sandbox=false                      # Turn the sandbox off
+wpstaging reconfigure mysite.local --sandbox-allow-host=example.com     # Allow only example.com
 ```
 
 **Run a site on Apache instead of nginx:**
