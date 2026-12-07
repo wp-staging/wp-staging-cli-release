@@ -4095,22 +4095,34 @@ Open `http://127.0.0.1:8000/` in a browser, and press Ctrl+C to stop the server.
 **Q138: How do I restore a backup of a live site without sending mail to real people?**  
 
 **A138:**
-Add `--safe-mode` when you create the site from the backup:
+A new site starts in the sandbox, also when you restore a backup into it. You do not need a flag:
 
 ```bash
-wpstaging add mysite.local --from=backup.wpstg --safe-mode
+wpstaging add mysite.local --from=backup.wpstg
 ```
 
-In safe mode the site cannot reach the internet or your other local sites, and all mail goes to Mailpit, even when a plugin sends mail through its own SMTP server. If Mailpit is turned off, the mail is dropped. Scheduled tasks, including Action Scheduler jobs from WooCommerce and other plugins, do not run on their own. Safe mode is on before the restored site runs for the first time.
+The same is true for `wpstaging reset mysite.local --from=backup.wpstg`. Pass `--sandbox=false` to keep the internet on, for example to install plugins from WordPress.org. A plain PHP site and a site with an external database do not start in the sandbox.
 
-While safe mode is on, WordPress on the site cannot contact any other server. It cannot check for updates, so new plugin and theme versions never show up. The news from WordPress.org in the dashboard does not load, and Site Health reports that WordPress.org cannot be reached. This is the expected result of safe mode, not a broken site.
+In the sandbox the site cannot reach the internet or your other local sites, and all mail goes to Mailpit, even when a plugin sends mail through its own SMTP server. If Mailpit is turned off, the mail is dropped. Scheduled tasks, including Action Scheduler jobs from WooCommerce and other plugins, do not run on their own. The sandbox is on before the site runs for the first time.
 
-There is no list of allowed hosts. `WP_ACCESSIBLE_HOSTS` does not open one service, because the site has no network route to it either. Turn safe mode off when you need a remote service, such as a license check or a payment sandbox.
+wp-admin says the site is sandboxed. The admin bar carries a **Sandbox** entry, and the Updates and Plugins screens say why nothing can be downloaded. Both name the command that turns the sandbox off.
 
-The site stays in safe mode after `wpstaging reset`. Run `wpstaging reconfigure mysite.local --safe-mode=false` to turn it off, or `--safe-mode` to turn it on for an existing site. `switch-wp` and plugin installs from WordPress.org do not work in safe mode, because they need the internet.
+While the sandbox is on, WordPress on the site cannot contact any other server. It cannot check for updates, so new plugin and theme versions never show up. The news from WordPress.org in the dashboard does not load, and Site Health reports that WordPress.org cannot be reached. This is the expected result of the sandbox, not a broken site.
 
-`WP_HTTP_BLOCK_EXTERNAL` stays in `wp-config.php` when you move the site to another server. The safe-mode must-use plugin stops itself there, the constant does not. Remove that line on the moved site, or it keeps blocking requests to other servers.
+When the site needs a remote service, such as a license check, a payment test mode or a WP Staging Remote Sync pull from your live site, you can keep the sandbox and let the site reach only those servers. List them with `--sandbox-allow-host`, with a comma between hosts. `*.example.com` covers every subdomain of `example.com`, but not `example.com` itself. Put the list in quotes when it has a `*`. Without quotes, zsh, the default shell on macOS, reads the `*` as a file name pattern and stops with an error:
+
+```bash
+wpstaging reconfigure mysite.local --sandbox-allow-host="example.com,*.example.net"
+```
+
+The new list replaces the old one, and `--sandbox-allow-host=` with no value removes all hosts. The flag works on `add` and `reset` too. Requests from WordPress, and from plugins that use curl, go through the list. A host on the list that points to your computer or a local network is still blocked. The list stays after `wpstaging reset` and when you turn the sandbox off and on again. `wpstaging list` shows it.
+
+Mail sent over SMTP still goes to Mailpit. A plugin that sends mail through the web API of an email service does not use SMTP. So do not put the host of an email service on the list, or the site can send real mail to real people.
+
+The site stays sandboxed after `wpstaging reset`. Run `wpstaging reconfigure mysite.local --sandbox=false` to turn it off, or `--sandbox` to turn it on for an existing site. A reset with `--from` turns it on again. `switch-wp` and plugin installs from WordPress.org do not work in the sandbox, because they need the internet. The earlier name `--safe-mode` still works, but it is deprecated: the CLI prints a warning and the name goes away in v1.22.0.
+
+`WP_HTTP_BLOCK_EXTERNAL` stays in `wp-config.php` when you move the site to another server. The sandbox must-use plugin stops itself there, the constant does not. Remove that line on the moved site, or it keeps blocking requests to other servers. On a site with allowed hosts, also remove the `WP_PROXY_HOST`, `WP_PROXY_PORT`, `WP_ACCESSIBLE_HOSTS` and `WPSTG_DISABLE_SSRF_PROTECTION` lines.
 
 ---
 
-**Last Updated:** 2026-11-26 12:12:00 UTC
+**Last Updated:** 2026-12-04 12:20:00 UTC

@@ -177,9 +177,11 @@ Use --use-apache to run the site on Apache instead of nginx.
 Use --use-mysql to run the site on MySQL instead of MariaDB.
 Use --db-version to pick the database version (supported: MariaDB 10.11, 11.4, 11.8; MySQL 5.7, 8.4).
 Use --aliases to serve the site on extra hostnames, for example a.newsite.local.
-Use --safe-mode to cut the site off the internet and send all mail to Mailpit,
-for example to restore a production backup. It applies before the restored site
-runs for the first time.
+A new site starts in the sandbox: it cannot reach the internet, and all mail
+goes to Mailpit. Pass --sandbox=false to keep its internet access. A plain PHP
+site and a site with an external database never start in the sandbox.
+Use --sandbox-allow-host to let a sandboxed site reach some hosts, for example
+the live site for Remote Sync.
 
 Usage:
   wpstaging add <site-url> [flags]
@@ -189,7 +191,8 @@ Examples:
   wpstaging add newsite.local
   wpstaging add newsite.local --from=backup.wpstg
   wpstaging add newsite.local --from=https://example.com/backup.wpstg
-  wpstaging add newsite.local --from=backup.wpstg --safe-mode
+  wpstaging add newsite.local --sandbox=false
+  wpstaging add newsite.local --from=backup.wpstg --sandbox-allow-host=example.com
   wpstaging add newsite.local --skip-wordpress
   wpstaging add newsite.local --use-apache
   wpstaging add newsite.local --use-mysql
@@ -210,7 +213,8 @@ Env Flags:
       --use-mysql                   Use MySQL instead of MariaDB as the database server (use =false to switch back to MariaDB)
       --mailpit-http-port int       Mailpit HTTP port (default "8025")
       --disable-mailpit             Disable the Mailpit container (use =false to re-enable)
-      --safe-mode                   Cut the site off the internet and send all mail to Mailpit (use =false to turn off)
+      --sandbox                     Put the site in a sandbox: no internet access, and all mail goes to Mailpit (use =false to turn it off)
+      --sandbox-allow-host string   Hosts the sandboxed site can still reach, comma-separated, *.example.com for subdomains (replaces the list, empty clears it)
 
 WordPress Flags:
       --wp string                   WordPress version to install (default "latest")
@@ -352,8 +356,11 @@ Use --wp to specify a different WordPress version to install.
 Use --db-version or --use-mysql to rebuild the site on a different database
 server. The current database files are removed, because the two servers cannot
 read each other's files.
-Use --safe-mode to cut the site off the internet and send all mail to Mailpit.
-A site in safe mode stays in safe mode after a reset.
+Use --sandbox to cut the site off the internet and send all mail to Mailpit.
+A sandboxed site stays sandboxed after a reset. A reset with --from turns the
+sandbox on. Pass --sandbox=false to keep its internet access.
+The hosts a sandboxed site can reach stay after a reset. Pass
+--sandbox-allow-host to replace them.
 
 Usage:
   wpstaging reset <hostname> [flags]
@@ -363,7 +370,7 @@ Examples:
   wpstaging reset mysite.local --wp=6.5
   wpstaging reset mysite.local --from=backup.wpstg
   wpstaging reset mysite.local --from=https://example.com/backup.wpstg
-  wpstaging reset mysite.local --from=backup.wpstg --safe-mode
+  wpstaging reset mysite.local --from=backup.wpstg --sandbox=false
   wpstaging reset mysite.local --db-version=11.4
   wpstaging reset mysite.local --use-mysql --from=backup.wpstg
 
@@ -372,7 +379,8 @@ Env Flags:
       --db-version string           Rebuild the site on this database version (discards the current database files)
       --use-mysql                   Use MySQL instead of MariaDB as the database server (use =false to switch back to MariaDB)
       --disable-mailpit             Disable the Mailpit container (use =false to re-enable)
-      --safe-mode                   Cut the site off the internet and send all mail to Mailpit (use =false to turn off)
+      --sandbox                     Put the site in a sandbox: no internet access, and all mail goes to Mailpit (use =false to turn it off)
+      --sandbox-allow-host string   Hosts the sandboxed site can still reach, comma-separated, *.example.com for subdomains (replaces the list, empty clears it)
 
 WordPress Flags:
       --wp string                   WordPress version to install (e.g., 6.5, latest)
@@ -1098,8 +1106,13 @@ When the HTTPS port changes, the WordPress site URL is updated too.
 Pass --aliases to replace the extra hostnames that serve the site, or
 --aliases= to remove them all. This needs a hostname.
 
-Pass --safe-mode to cut the site off the internet and send all mail to
-Mailpit, or --safe-mode=false to turn it off. This needs a hostname.
+Pass --sandbox to cut the site off the internet and send all mail to
+Mailpit, or --sandbox=false to turn it off. This needs a hostname.
+
+Pass --sandbox-allow-host to replace the hosts a sandboxed site can still
+reach, or --sandbox-allow-host= to remove them all. *.example.com covers
+the subdomains. The list is kept while the sandbox is off. This needs a
+hostname.
 
 If no hostname is given, all sites are reconfigured using each
 site's existing settings from its .env.
@@ -1113,7 +1126,8 @@ Aliases:
 Examples:
   wpstaging reconfigure mysite.local
   wpstaging reconfigure mysite.local --use-apache
-  wpstaging reconfigure mysite.local --safe-mode
+  wpstaging reconfigure mysite.local --sandbox
+  wpstaging reconfigure mysite.local --sandbox-allow-host="api.wordpress.org,*.wp-staging.com"
   wpstaging reconfigure mysite.local --https-port=443
   wpstaging reconfigure mysite.local --aliases=a.mysite.local,cdn.mycdn.local
   wpstaging reconfigure
@@ -1126,7 +1140,8 @@ Env Flags:
       --db-port int                 Database port (default "3306")
       --mailpit-http-port int       Mailpit HTTP port (default "8025")
       --disable-mailpit             Disable the Mailpit container (use =false to re-enable)
-      --safe-mode                   Cut the site off the internet and send all mail to Mailpit (use =false to turn off)
+      --sandbox                     Put the site in a sandbox: no internet access, and all mail goes to Mailpit (use =false to turn it off)
+      --sandbox-allow-host string   Hosts the sandboxed site can still reach, comma-separated, *.example.com for subdomains (replaces the list, empty clears it)
 
 WordPress Flags:
       --aliases string              Replace the extra hostnames that serve the site, comma-separated (empty removes all)
@@ -1676,4 +1691,4 @@ Flags:
 
 ---
 
-*Generated on 2026-11-23 08:13:38 UTC*
+*Generated on 2026-12-03 15:08:18 UTC*

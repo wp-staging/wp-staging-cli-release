@@ -1,3 +1,13 @@
+## v1.21.0 (2026-12-07)
+
+- **New:** wp-admin shows a Sandbox notice that explains failed updates and how to turn the sandbox off (#586).
+- **Enh:** Safe mode is now Sandbox. `--sandbox` replaces `--safe-mode`, which warns and ends in v1.22.0 (#585).
+- **Enh:** New sites now start in the sandbox, and so does a site reset with `--from`. `--sandbox=false` keeps the internet (#584).
+- **Enh:** `--sandbox-allow-host` lets a sandboxed site reach only the hosts you list, for example a license server (#590).
+- **Fix:** On macOS, `.local` sites now load without a 5-second wait on each name lookup (#578).
+- **Fix:** `del` now warns when containers fail to stop and retries removing the site files (#578).
+- **Fix:** On a new site, the first `wp` command no longer prints nothing (#583).
+
 ## v1.20.0 (2026-11-26)
 
 - **New:** `--safe-mode` on `add`, `reset` and `reconfigure` cuts a site off the internet and sends all mail to Mailpit (#569).

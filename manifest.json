@@ -1,31 +1,31 @@
 {
   "name": "wpstaging",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "copyright": "Copyright (c) 2025-present WP STAGING -- https://wp-staging.com",
-  "generated": "2026-11-26T18:54:45Z",
+  "generated": "2026-12-07T16:08:59Z",
   "platforms": {
     "linux_amd64": {
-      "checksum": "4a65fac53d5ddb26d5b774f3d97b28e1164013e02ed0b18b7acc1aa4fe1a3cb5",
+      "checksum": "e026bea7e08812e0f297c2f4a1735b5625fce7567b5fedb63f625bd0fe8f14e4",
       "binary": "linux_amd64/wpstaging"
     },
     "macos_amd64": {
-      "checksum": "eff6e16aa53c3d640484268ce95e177673e6017490343a0ac06e2ee49cedd3b3",
+      "checksum": "bfc3d7b5de737d436a54344f12a5d7a71f3412288547210a5a2ee5ca14e1217d",
       "binary": "macos_amd64/wpstaging"
     },
     "macos_arm64": {
-      "checksum": "fdc3239d8c8fe60de1886385ed2017be6b96de52f6794add014427c9d5dc7255",
+      "checksum": "c5e67b1ac85aa0b378b10c2202041b5e0eb6986f58874ae4faebc73216d1bebc",
       "binary": "macos_arm64/wpstaging"
     },
     "macos_universal": {
-      "checksum": "81b564e72e15329d0a1c7a76b6582cd9f0c369399109fba93e414fa197b58d01",
+      "checksum": "3e87b6055ecbc75937db22d9334b59b941cf0fe05d1756f03f3f1fb6d0d1da3a",
       "binary": "macos_universal/wpstaging"
     },
     "windows_amd64": {
-      "checksum": "147c3530a01d95a5258cdf0ef8b979f278d199d4ab7e1695153a744c1a9d9995",
+      "checksum": "4823093e8e20cb22d215799c6b1fbdfdc547a876fddfe605ed7230e4cd422338",
       "binary": "windows_amd64/wpstaging.exe"
     },
     "windows_386": {
-      "checksum": "61673c3cf6355e9c823d7629b6a6f0ff47fea5334423ebd7bcb6b5912cccf3da",
+      "checksum": "c2e173ecc8f6c3ae8c90e609a8f9c531467c5dde598febc40427cca12601b900",
       "binary": "windows_i386/wpstaging.exe"
     }
 

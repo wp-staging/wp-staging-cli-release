@@ -246,7 +246,8 @@ _wp_staging_cli() {
         --php
         --use-apache
         --use-mysql
-        --safe-mode
+        --sandbox
+        --sandbox-allow-host
         --db-version
         --http-port
         --https-port
@@ -288,7 +289,7 @@ _wp_staging_cli() {
         --fast-mode
     "
 
-    # reset: addPathOnlyFlag + --from + --wp + --db-version + --use-mysql + --safe-mode + --disable-*
+    # reset: addPathOnlyFlag + --from + --wp + --db-version + --use-mysql + --sandbox(-allow-host) + --disable-*
     reset_opts="
         --env-path
         --from
@@ -304,7 +305,8 @@ _wp_staging_cli() {
         --wp
         --db-version
         --use-mysql
-        --safe-mode
+        --sandbox
+        --sandbox-allow-host
         --disable-mailpit
         --disable-adminer
         --disable-adminer-autologin
@@ -330,7 +332,7 @@ _wp_staging_cli() {
     "
 
     # reconfigure: generate_docker_file_opts plus the port flags, --use-apache,
-    # --safe-mode, --site-label (label-only fast path), --aliases,
+    # --sandbox, --sandbox-allow-host, --site-label (label-only fast path), --aliases,
     # --install-wp-staging-pro (install Pro on an existing site) and --skip-warmup
     reconfigure_opts="
         --env-path
@@ -344,7 +346,8 @@ _wp_staging_cli() {
         --db-port
         --mailpit-http-port
         --use-apache
-        --safe-mode
+        --sandbox
+        --sandbox-allow-host
         --site-label
         --aliases
         --install-wp-staging-pro
